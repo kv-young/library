@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}
+  Detail
+{% endblock  %}
+
+{% block content %}
+<h1>Book: {{book.title}}</h1>
+<p>Price: ${{book.price}}</p>
+<p>Format: {{book.format}}</p>
+{% comment %} <p>Author: {{book.authors.last_name|join:", "}}</p> {% endcomment %}
+{% endblock  %}
