@@ -1,12 +1,21 @@
-{% extends "base.html" %}
-
-{% block title %}
-  Detail
-{% endblock  %}
-
+{% extends "base.html" %} 
+{% block title %} Detail {% endblock %} 
 {% block content %}
 <h1>Book: {{book.title}}</h1>
 <p>Price: ${{book.price}}</p>
 <p>Format: {{book.format}}</p>
-{% comment %} <p>Author: {{book.authors.last_name|join:", "}}</p> {% endcomment %}
-{% endblock  %}
+<div class="ml-3">
+  {% if book.authors.exists %}
+  <h4>Authors:</h4>
+  {% else %}
+  <h4>No authors</h4>
+  {% endif %} 
+  {% for author in book.authors.all %}
+  <p>
+    {{author.first_name}} <strong>{{author.last_name}}</strong> {% if author.pseudonym %} ({{author.pseudonym }}){% endif %}
+  </p>
+  {% endfor %}
+</div>
+
+<a href="{% url 'catalog:book-list' %}">Back to book list</a>
+{% endblock %}

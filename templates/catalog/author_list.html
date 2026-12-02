@@ -5,7 +5,7 @@
 {% if author_list %}
 <ul>
   {% for author in author_list  %}
-  <li>{{author.first_name}} {{author.last_name|capfirst}}</li>
+  <li><a href="{% url 'catalog:author-detail' author.id %}">{{author.first_name}} {{author.last_name|capfirst}}</a></li>
   {% endfor %}
 </ul>
 {% else %}

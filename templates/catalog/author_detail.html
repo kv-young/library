@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Author: {{author.first_name }} {{author.last_name }}</h1>
+  {% if author.pseudonym %}
+    <h3>Pseudonym: {{ author.pseudonym }}</h3>
+  {% endif %}
+  <div class="mr-2">
+    <h4>Books:</h4>
+      <table class="table table-sm table-hover">
+        <thead>
+            <tr>
+                <td scope="col">#</td>
+                <td scope="col">Title</td>
+                <td scope="col">Price</td>
+                <td scope="col">Format</td>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book  in author.books.all  %}
+            <tr>
+                <td><a href="{% url 'catalog:book-detail' book.id %}">{{book.id}}</a></td>
+                <td>{{book.title}}</td>
+                <td>{{book.price}}</td>
+                <td>{{book.format}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+      </table>
+  </div>
+  <div class="mb-5">
+      <a href="{% url 'catalog:author-list' %}">Back to authors</a>
+  </div>
+{% endblock  %}
