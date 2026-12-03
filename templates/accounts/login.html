@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Login page{% endblock  %}
+
+{% block content %}
+  <h1>Login</h1>
+
+  {% if error %}
+    <p class="text-danger">{{error}}</p>
+  {% endif %}
+  
+  <form action="{% url 'accounts:login' %}" method="post">
+    {% csrf_token %}
+    <label>Username:
+      <input type="text" name="username">
+    </label>
+    <br>
+    <label>Password:
+      <input type="password" name="password">
+    </label>
+    <br>
+    <div>
+      <button class="btn btn-primary">Submit</button>
+    </div>
+  </form>
+{% endblock  %}

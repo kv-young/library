@@ -8,10 +8,12 @@ def index(request: HttpRequest) -> HttpResponse:
     num_literary_formats = LiteraryFormat.objects.count()
     num_books = Book.objects.count()
     num_authors = Author.objects.count()
+    request.session["num_visits"] = request.session.get("num_visits", 0) + 1
     context = {
         "num_literary_formats": num_literary_formats,
         "num_books": num_books,
         "num_authors": num_authors,
+        "num_visits": request.session['num_visits']
     }
 
     return render(request, "catalog/index.html", context=context)

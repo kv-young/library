@@ -1,5 +1,12 @@
 <nav>
   <ul>
+    {% if user.is_authenticated %}
+    <li>Current user: {{user.username }}</li>
+    <li><a href="{% url "accounts:logout" %}">Logout</a></li>
+    {% else %}
+    <li><a href="{% url "accounts:login" %}">Login</a></li>
+    {% endif %}
+    <br>
     <li><a href="/">Home</a></li>
     <li><a href="{% url "catalog:literary-format-list" %}">Literary formats</a></li>
     <li><a href="{% url "catalog:book-list" %}">Books</a></li>
